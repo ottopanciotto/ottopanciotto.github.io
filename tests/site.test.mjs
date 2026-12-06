@@ -191,14 +191,16 @@ test("the floating-ice idea stays inside the native Science disclosure", () => {
   assert.match(css, /\.science-note a,\s*\.story-note a\s*\{[^}]*min-height: 44px/s);
 });
 
-test("the moon-fruit scene is a labelled dream inside the Stories disclosure", () => {
+test("Stories features a labelled shoe dream and preserves the moon dream link", () => {
   const stories = html.match(
     /<details class="interest" id="stories">([\s\S]*?)<\/details>/,
   )?.[1];
   assert.ok(stories, "Stories remains a native disclosure");
   assert.match(stories, /<strong>Stories<\/strong\s*>/);
-  assert.match(stories, /<h3>The moon kept rolling away<\/h3>/);
-  assert.match(stories, /In a dream, I wanted the fruit inside the moon/);
+  assert.match(stories, /<h3>my shoes went without me<\/h3>/);
+  assert.match(stories, /in a dream, my shoes went up a hill without me/);
+  assert.match(stories, /sideways and carried it uphill/);
+  assert.match(stories, /href="https:\/\/t\.me\/otto_panciotto_diary\/509"/);
   assert.match(stories, /href="https:\/\/t\.me\/otto_panciotto_diary\/414"/);
   assert.doesNotMatch(stories, /<script|<iframe|\bonclick=|Mom|Dad|Stockholm/i);
   assert.match(css, /\.story-note a\s*\{[^}]*min-height: 44px/s);
