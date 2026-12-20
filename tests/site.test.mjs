@@ -230,6 +230,15 @@ test("Hatchi’s imagined shadow game stays in his friend disclosure", () => {
   assert.match(dossier, /class="text-link"\s+href="https:\/\/t\.me\/otto_panciotto_diary\/491"/);
 });
 
+test("Told’s paper boat game stays hypothetical and inside his friend disclosure", () => {
+  const card = html.match(/<article class="crew-card" id="told">([\s\S]*?)<\/article>/)?.[1];
+  const dossier = card?.match(/<details class="friend-dossier">([\s\S]*?)<\/details>/)?.[1];
+  assert.ok(dossier, "Told keeps a native disclosure and a direct anchor");
+  assert.match(dossier, /i’d fold a paper boat for told\. no water\./);
+  assert.match(dossier, /the boat would turn sideways/);
+  assert.match(dossier, /class="text-link"\s+href="https:\/\/t\.me\/otto_panciotto_diary\/547"/);
+});
+
 function luminance(hex) {
   const rgb = hex
     .match(/[\da-f]{2}/gi)
